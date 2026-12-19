@@ -41,11 +41,26 @@ Route::permanentRedirect('/divorce', '/divorce-cases-investigations');
 // Serve uploaded public storage files directly via /media/{path} (works with or without symlinks)
 Route::get('/media/{path}', function (string $path) {
     $cleanPath = ltrim($path, '/');
-    abort_if(str_contains($cleanPath, '..') || ! Storage::disk('public')->exists($cleanPath), 404);
+    abort_if(str_contains($cleanPath, '..'), 404);
 
-    return Storage::disk('public')->response($cleanPath, null, [
-        'Cache-Control' => 'public, max-age=31536000, immutable',
-    ]);
+    if (Storage::disk('public')->exists($cleanPath)) {
+        return Storage::disk('public')->response($cleanPath, null, [
+            'Cache-Control' => 'public, max-age=31536000, immutable',
+        ]);
+    }
+
+    $fallbacks = [
+        'branding/logo.svg' => public_path('images/bpd-logo.svg'),
+        'branding/favicon.svg' => public_path('images/bpd-favicon.svg'),
+    ];
+
+    if (isset($fallbacks[$cleanPath]) && is_file($fallbacks[$cleanPath])) {
+        return response()->file($fallbacks[$cleanPath], [
+            'Cache-Control' => 'public, max-age=31536000, immutable',
+        ]);
+    }
+
+    abort(404);
 })->where('path', '.*')->name('media.serve');
 
 // Admin Authentication & Panel
