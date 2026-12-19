@@ -76,15 +76,29 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
 
+    @if(request()->attributes->has('ad_click_id'))
+        <meta name="csrf-token" content="{{ csrf_token() }}">
+        <meta name="ad-click-id" content="{{ request()->attributes->get('ad_click_id') }}">
+        <meta name="ad-verify-url" content="{{ route('ad.verify') }}">
+    @endif
+
     @stack('schema')
 
-    @if(!empty($settings['google_analytics_id']))
-        <script async src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($settings['google_analytics_id']) }}"></script>
+    @php
+        $gtagPrimary = !empty($settings['google_analytics_id']) ? $settings['google_analytics_id'] : ($settings['google_ads_id'] ?? '');
+    @endphp
+    @if(!empty($gtagPrimary))
+        <script async src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($gtagPrimary) }}"></script>
         <script>
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', @js($settings['google_analytics_id']));
+            @if(!empty($settings['google_analytics_id']))
+                gtag('config', @js($settings['google_analytics_id']));
+            @endif
+            @if(!empty($settings['google_ads_id']))
+                gtag('config', @js($settings['google_ads_id']));
+            @endif
         </script>
     @endif
 </head>

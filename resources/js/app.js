@@ -184,7 +184,7 @@ async function mountSingleOfficeMap(el) {
         scrollWheelZoom: false,
     });
 
-    L.control.zoom({ position: 'bottomright' }).addTo(map);
+    L.control.zoom({ position: 'topleft' }).addTo(map);
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
@@ -337,9 +337,53 @@ function initLeadForm() {
     });
 }
 
+function initAdVisitorVerification() {
+    const adClickId = document.querySelector('meta[name="ad-click-id"]')?.getAttribute('content');
+    const verifyUrl = document.querySelector('meta[name="ad-verify-url"]')?.getAttribute('content');
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+
+    if (!adClickId || !verifyUrl) {
+        return;
+    }
+
+    let sent = false;
+    const sendSignal = (payload) => {
+        if (sent) {
+            return;
+        }
+        sent = true;
+
+        void fetch(verifyUrl, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': csrfToken,
+                'Accept': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest',
+            },
+            body: JSON.stringify({
+                ad_click_id: Number.parseInt(adClickId, 10),
+                ...payload,
+            }),
+            keepalive: true,
+        }).catch(() => {});
+    };
+
+    if (navigator.webdriver === true) {
+        sendSignal({ webdriver: true, human: false });
+        return;
+    }
+
+    const markHuman = () => sendSignal({ webdriver: false, human: true });
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((evt) => {
+        window.addEventListener(evt, markHuman, { passive: true, once: true });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initMobileDrawer();
     initLeadForm();
     initOfficeMaps();
+    initAdVisitorVerification();
     void initRichTextEditors();
 });

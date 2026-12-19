@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AdClick;
+use App\Models\BlockedIp;
 use App\Models\BlogPost;
 use App\Models\Lead;
 use App\Models\Location;
@@ -132,6 +134,47 @@ class LandingController extends Controller
         }
 
         return back()->with('lead_success', 'Thank you! Your confidential inquiry is confirmed. Our Patna team will contact you shortly.');
+    }
+
+    public function verifyAdVisitor(Request $request): JsonResponse
+    {
+        $clickId = (int) $request->input('ad_click_id', 0);
+        if ($clickId <= 0) {
+            return response()->json(['ok' => false], 400);
+        }
+
+        $click = AdClick::query()->find($clickId);
+        if (! $click || $click->ip_address !== (string) $request->ip()) {
+            return response()->json(['ok' => false], 404);
+        }
+
+        if ($request->boolean('webdriver')) {
+            $click->update([
+                'is_bot' => true,
+                'is_suspicious' => true,
+                'flag_reason' => trim(($click->flag_reason ? $click->flag_reason . ' • ' : '') . 'Headless WebDriver Automation'),
+            ]);
+
+            if (SiteSetting::getValue('ad_shield_auto_block', '1') === '1') {
+                BlockedIp::query()->firstOrCreate(
+                    ['ip_address' => $click->ip_address],
+                    [
+                        'ip_subnet' => $click->ip_subnet,
+                        'reason' => 'Auto-blocked: Headless WebDriver detected on Ad click',
+                        'is_active' => true,
+                    ]
+                );
+                BlockedIp::clearCache();
+            }
+
+            return response()->json(['status' => 'flagged']);
+        }
+
+        if ($request->boolean('human') && ! $click->is_bot) {
+            $click->update(['human_verified' => true]);
+        }
+
+        return response()->json(['status' => 'ok']);
     }
 
     public function sitemap(): Response

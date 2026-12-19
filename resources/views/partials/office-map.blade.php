@@ -75,10 +75,11 @@
                 </div>
             </div>
 
-            <div class="relative isolate h-[340px] w-full flex-1 overflow-hidden bg-slate-100 sm:h-[380px] lg:min-h-[420px]">
+            <div class="relative isolate h-[340px] min-h-[340px] w-full overflow-hidden bg-slate-100 sm:h-[380px] sm:min-h-[380px] lg:h-auto lg:min-h-[420px] lg:flex-1">
                 <div data-map-pane="interactive" class="absolute inset-0 h-full w-full">
                     <div
                         id="office-interactive-map"
+                        role="region"
                         data-office-map
                         data-lat="25.59626"
                         data-lng="85.14129"

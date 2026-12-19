@@ -3,6 +3,7 @@
     $logoUrl = !empty($settings['logo_path']) ? url('/media/' . ltrim($settings['logo_path'], '/')) : asset('images/bpd-logo.svg');
     $faviconUrl = !empty($settings['favicon_path']) ? url('/media/' . ltrim($settings['favicon_path'], '/')) : asset('images/bpd-favicon.svg');
     $newLeadsBadge = \App\Models\Lead::query()->where('status', 'new')->count();
+    $suspiciousAdsBadge = \App\Models\AdClick::query()->where('is_suspicious', true)->distinct('ip_address')->count('ip_address');
 @endphp
 <!DOCTYPE html>
 <html lang="en">
@@ -67,6 +68,19 @@
                     </span>
                     @if($newLeadsBadge > 0)
                         <span class="sidebar-label rounded-full bg-[#FFAC00] px-2 py-0.5 text-[10px] font-extrabold text-[#1F1F1F]">{{ $newLeadsBadge }}</span>
+                    @endif
+                </a>
+
+                <a href="{{ route('admin.ad-shield.index') }}" title="Ad Click Shield"
+                   class="group flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ request()->routeIs('admin.ad-shield.*') ? 'bg-[#1A685B] text-white shadow-sm' : 'text-slate-300 hover:bg-white/8 hover:text-white' }}">
+                    <span class="flex min-w-0 items-center gap-3">
+                        <svg class="h-5 w-5 shrink-0 {{ request()->routeIs('admin.ad-shield.*') ? 'text-[#FFAC00]' : 'text-slate-400 group-hover:text-white' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                        <span class="sidebar-label truncate">Ad Click Shield</span>
+                    </span>
+                    @if($suspiciousAdsBadge > 0)
+                        <span class="sidebar-label rounded-full bg-rose-500 px-2 py-0.5 text-[10px] font-extrabold text-white">{{ $suspiciousAdsBadge }}</span>
                     @endif
                 </a>
 

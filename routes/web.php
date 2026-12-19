@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdShieldController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -30,6 +31,9 @@ Route::get('/contact', [LandingController::class, 'contact'])->name('contact.sho
 Route::post('/leads', [LandingController::class, 'storeLead'])
     ->middleware('throttle:15,1')
     ->name('leads.store');
+Route::post('/ad-verify', [LandingController::class, 'verifyAdVisitor'])
+    ->middleware('throttle:60,1')
+    ->name('ad.verify');
 
 Route::get('/sitemap.xml', [LandingController::class, 'sitemap'])->name('seo.sitemap');
 Route::get('/robots.txt', [LandingController::class, 'robots'])->name('seo.robots');
@@ -87,6 +91,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
         Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
         Route::post('/editor-upload', [EditorUploadController::class, 'store'])->name('editor.upload');
+
+        Route::prefix('/ad-shield')->name('ad-shield.')->group(function () {
+            Route::get('/', [AdShieldController::class, 'index'])->name('index');
+            Route::put('/settings', [AdShieldController::class, 'updateSettings'])->name('settings');
+            Route::post('/block', [AdShieldController::class, 'blockIp'])->name('block');
+            Route::delete('/unblock/{blockedIp}', [AdShieldController::class, 'unblockIp'])->name('unblock');
+            Route::get('/export', [AdShieldController::class, 'exportExclusions'])->name('export');
+            Route::delete('/clicks/{adClick}', [AdShieldController::class, 'destroyClick'])->name('clicks.destroy');
+        });
     });
 });
 

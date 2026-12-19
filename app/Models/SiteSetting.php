@@ -45,6 +45,11 @@ class SiteSetting extends Model
             'hero_subtitle' => ['value' => 'Confidential personal, pre-matrimonial, cheating spouse surveillance, and corporate investigation services with verified photo/video proof across Patna, Ranchi & 44 districts.', 'group' => 'landing'],
             'hero_cta_text' => ['value' => 'Book Confidential Consultation', 'group' => 'landing'],
             'hero_secondary_cta_text' => ['value' => 'Explore Investigation Services', 'group' => 'landing'],
+
+            'ad_shield_enabled' => ['value' => '1', 'group' => 'ad_shield'],
+            'ad_shield_max_clicks' => ['value' => '3', 'group' => 'ad_shield'],
+            'ad_shield_auto_block' => ['value' => '1', 'group' => 'ad_shield'],
+            'google_ads_id' => ['value' => '', 'group' => 'ad_shield'],
         ];
     }
 

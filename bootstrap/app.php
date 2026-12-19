@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AdClickShieldMiddleware;
 use App\Http\Middleware\ApplySeoAndSecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -13,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
+            AdClickShieldMiddleware::class,
             ApplySeoAndSecurityHeaders::class,
         ]);
     })

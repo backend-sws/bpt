@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\AdClick;
+use App\Models\BlockedIp;
 use App\Models\BlogPost;
 use App\Models\Lead;
 use App\Models\Location;
@@ -156,6 +158,9 @@ class LandingAndAdminTest extends TestCase
             $response->assertSee('Client Testimonials', false);
             $response->assertSee('id="office-map"', false);
             $response->assertSee('id="office-interactive-map"', false);
+            $response->assertSee('role="region"', false);
+            $response->assertSee('role="img"', false);
+            $response->assertSee('min-h-[340px]', false);
 
             $html = $response->getContent();
             $this->assertSame(1, substr_count($html, 'id="office-map"'), "Expected exactly 1 map section on {$url}");
@@ -353,5 +358,79 @@ class LandingAndAdminTest extends TestCase
         $logoPath = SiteSetting::getValue('logo_path');
         $this->assertNotNull($logoPath);
         Storage::disk('public')->assertExists($logoPath);
+    }
+
+    public function test_ad_click_shield_detects_blocks_and_manages_fake_clicks(): void
+    {
+        BlockedIp::clearCache();
+        SiteSetting::setValue('ad_shield_enabled', '1', 'ad_shield');
+        SiteSetting::setValue('ad_shield_max_clicks', '2', 'ad_shield');
+        SiteSetting::setValue('ad_shield_auto_block', '1', 'ad_shield');
+
+        $humanUa = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+        $attackerIp = '203.0.113.55';
+
+        // 1. First Google Ads click from attacker IP is tracked cleanly
+        $this->withServerVariables(['REMOTE_ADDR' => $attackerIp, 'HTTP_USER_AGENT' => $humanUa])
+            ->get('/?gclid=TestGclid123&utm_campaign=patna_detective')
+            ->assertOk()
+            ->assertSee('ad-click-id', false);
+
+        $click = AdClick::query()->where('ip_address', $attackerIp)->firstOrFail();
+        $this->assertSame('google_ads', $click->ad_platform);
+        $this->assertFalse($click->is_suspicious);
+
+        // Human beacon marks verified
+        $this->withServerVariables(['REMOTE_ADDR' => $attackerIp])
+            ->postJson('/ad-verify', ['ad_click_id' => $click->id, 'human' => true, 'webdriver' => false])
+            ->assertOk()
+            ->assertJson(['status' => 'ok']);
+        $this->assertTrue($click->fresh()->human_verified);
+
+        // 2. Second click hits threshold (flagged suspicious)
+        $this->withServerVariables(['REMOTE_ADDR' => $attackerIp, 'HTTP_USER_AGENT' => $humanUa])
+            ->get('/?gclid=TestGclid124')
+            ->assertOk();
+        $this->assertTrue(AdClick::query()->where('ip_address', $attackerIp)->latest('id')->firstOrFail()->is_suspicious);
+
+        // 3. Third click exceeds threshold -> auto-blocks IP, next visit returns HTTP 429
+        $this->withServerVariables(['REMOTE_ADDR' => $attackerIp, 'HTTP_USER_AGENT' => $humanUa])
+            ->get('/?gclid=TestGclid125')
+            ->assertOk();
+        $this->assertTrue(BlockedIp::isBlocked($attackerIp));
+
+        $this->withServerVariables(['REMOTE_ADDR' => $attackerIp, 'HTTP_USER_AGENT' => $humanUa])
+            ->get('/')
+            ->assertStatus(429);
+
+        // 4. Bot User-Agent on ad click is immediately flagged & auto-blocked
+        $botIp = '198.51.100.77';
+        $this->withServerVariables(['REMOTE_ADDR' => $botIp, 'HTTP_USER_AGENT' => 'curl/8.4.0'])
+            ->get('/?fbclid=BotFbclid')
+            ->assertOk();
+        $this->assertTrue(BlockedIp::isBlocked($botIp));
+        $this->withServerVariables(['REMOTE_ADDR' => $botIp])
+            ->get('/')
+            ->assertStatus(429);
+
+        // 5. Admin Ad Shield dashboard, CSV export, manual block & unblock
+        $admin = $this->createAdmin();
+        $this->actingAs($admin)
+            ->get('/admin/ad-shield')
+            ->assertOk()
+            ->assertSee($attackerIp)
+            ->assertSee($botIp);
+
+        $csvResponse = $this->actingAs($admin)->get('/admin/ad-shield/export');
+        $csvResponse->assertOk();
+        $this->assertStringContainsString($attackerIp, $csvResponse->streamedContent());
+
+        $blockedRecord = BlockedIp::query()->where('ip_address', $attackerIp)->firstOrFail();
+        $this->actingAs($admin)->delete('/admin/ad-shield/unblock/'.$blockedRecord->id)->assertRedirect();
+        $this->assertFalse(BlockedIp::isBlocked($attackerIp));
+
+        $this->withServerVariables(['REMOTE_ADDR' => $attackerIp, 'HTTP_USER_AGENT' => $humanUa])
+            ->get('/')
+            ->assertOk();
     }
 }
