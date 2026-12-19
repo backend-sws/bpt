@@ -4,69 +4,89 @@
         "height": 864,
         "webp": "images/opt/about-office.webp",
         "webp_800": "images/opt/about-office-800.webp",
-        "webp_800_h": 600
+        "webp_800_h": 600,
+        "webp_500": "images/opt/about-office-500.webp",
+        "webp_500_h": 375
     },
     "faq-investigator.jpg": {
         "width": 1152,
         "height": 864,
         "webp": "images/opt/faq-investigator.webp",
         "webp_800": "images/opt/faq-investigator-800.webp",
-        "webp_800_h": 600
+        "webp_800_h": 600,
+        "webp_500": "images/opt/faq-investigator-500.webp",
+        "webp_500_h": 375
     },
     "hero-detective.jpg": {
         "width": 1344,
         "height": 756,
         "webp": "images/opt/hero-detective.webp",
         "webp_800": "images/opt/hero-detective-800.webp",
-        "webp_800_h": 450
+        "webp_800_h": 450,
+        "webp_500": "images/opt/hero-detective-500.webp",
+        "webp_500_h": 281
     },
     "service-corporate.jpg": {
         "width": 1344,
         "height": 756,
         "webp": "images/opt/service-corporate.webp",
         "webp_800": "images/opt/service-corporate-800.webp",
-        "webp_800_h": 450
+        "webp_800_h": 450,
+        "webp_500": "images/opt/service-corporate-500.webp",
+        "webp_500_h": 281
     },
     "service-matrimonial.jpg": {
         "width": 1344,
         "height": 756,
         "webp": "images/opt/service-matrimonial.webp",
         "webp_800": "images/opt/service-matrimonial-800.webp",
-        "webp_800_h": 450
+        "webp_800_h": 450,
+        "webp_500": "images/opt/service-matrimonial-500.webp",
+        "webp_500_h": 281
     },
     "service-surveillance.jpg": {
         "width": 1344,
         "height": 756,
         "webp": "images/opt/service-surveillance.webp",
         "webp_800": "images/opt/service-surveillance-800.webp",
-        "webp_800_h": 450
+        "webp_800_h": 450,
+        "webp_500": "images/opt/service-surveillance-500.webp",
+        "webp_500_h": 281
     },
     "spy-forensics-desk.jpg": {
         "width": 1344,
         "height": 756,
         "webp": "images/opt/spy-forensics-desk.webp",
         "webp_800": "images/opt/spy-forensics-desk-800.webp",
-        "webp_800_h": 450
+        "webp_800_h": 450,
+        "webp_500": "images/opt/spy-forensics-desk-500.webp",
+        "webp_500_h": 281
     },
     "spy-hero-banner.jpg": {
         "width": 1344,
         "height": 756,
         "webp": "images/opt/spy-hero-banner.webp",
         "webp_800": "images/opt/spy-hero-banner-800.webp",
-        "webp_800_h": 450
+        "webp_800_h": 450,
+        "webp_500": "images/opt/spy-hero-banner-500.webp",
+        "webp_500_h": 281
     },
     "spy-magnifying-clue.jpg": {
         "width": 1152,
         "height": 864,
         "webp": "images/opt/spy-magnifying-clue.webp",
         "webp_800": "images/opt/spy-magnifying-clue-800.webp",
-        "webp_800_h": 600
+        "webp_800_h": 600,
+        "webp_500": "images/opt/spy-magnifying-clue-500.webp",
+        "webp_500_h": 375
     },
     "spy-surveillance-night.jpg": {
         "width": 1344,
         "height": 756,
         "webp": "images/opt/spy-surveillance-night.webp",
         "webp_800": "images/opt/spy-surveillance-night-800.webp",
-        "webp_800_h": 450
+        "webp_800_h": 450,
+        "webp_500": "images/opt/spy-surveillance-night-500.webp",
+        "webp_500_h": 281
     }
 }

@@ -235,4 +235,49 @@ class LandingController extends Controller
 
         return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }
+
+    public function llmsTxt(): Response
+    {
+        $siteName = SiteSetting::getValue('site_name', 'Bihar Private Detective Agency');
+        $phone = SiteSetting::getValue('contact_phone', '+91 9471389136');
+        $email = SiteSetting::getValue('contact_email', 'support@biharprivatedetective.in');
+        $address = SiteSetting::getValue('address', 'Shakim Niwas, Khasmahal, Mithapur, Patna, Bihar 800020');
+
+        $services = Service::query()->where('is_published', true)->orderBy('sort_order')->get();
+        $locations = Location::query()->where('is_published', true)->orderBy('sort_order')->limit(12)->get();
+
+        $lines = [
+            "# {$siteName}",
+            '',
+            "> Confidential personal, pre-matrimonial, surveillance, loyalty test, divorce litigation, and corporate investigation agency serving Patna, Ranchi, Bihar, and Jharkhand with 7+ years of experience.",
+            '',
+            "- Phone / 24x7 Helpline: {$phone}",
+            "- Email: {$email}",
+            "- Head Office: {$address}",
+            '- Website: ' . url('/'),
+            '- Sitemap: ' . url('/sitemap.xml'),
+            '',
+            '## Core Pages',
+            '- [Home](' . url('/') . '): Confidential consultation and investigation overview',
+            '- [Services](' . url('/services') . '): All investigation services',
+            '- [Locations](' . url('/locations') . '): Bihar and Jharkhand district coverage',
+            '- [About Us](' . url('/about') . '): Agency credentials and Patna office map',
+            '- [Blogs & Case Guides](' . url('/blog') . '): Investigation guides',
+            '- [Contact Us](' . url('/contact') . '): Direct confidential inquiry form',
+            '',
+            '## Investigation Services',
+        ];
+
+        foreach ($services as $service) {
+            $lines[] = "- [{$service->title}](" . url('/' . $service->slug) . "): {$service->short_desc}";
+        }
+
+        $lines[] = '';
+        $lines[] = '## Key Cities Served';
+        foreach ($locations as $loc) {
+            $lines[] = "- [Detective Agency in {$loc->name}](" . url('/detective-agency-in-' . $loc->slug) . "): {$loc->region}";
+        }
+
+        return response(implode("\n", $lines) . "\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+    }
 }

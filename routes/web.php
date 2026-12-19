@@ -37,6 +37,7 @@ Route::post('/ad-verify', [LandingController::class, 'verifyAdVisitor'])
 
 Route::get('/sitemap.xml', [LandingController::class, 'sitemap'])->name('seo.sitemap');
 Route::get('/robots.txt', [LandingController::class, 'robots'])->name('seo.robots');
+Route::get('/llms.txt', [LandingController::class, 'llmsTxt'])->name('seo.llms');
 
 // Legacy URL 301 redirects for SEO preservation
 Route::permanentRedirect('/personaldetective', '/personal-detective');

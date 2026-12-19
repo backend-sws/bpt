@@ -53,6 +53,7 @@ class LandingAndAdminTest extends TestCase
         $response->assertSee('What Makes Bihar Private Detective Agency Different?');
         $response->assertSee('Personal Detective Service');
         $response->assertSee('images/spy-hero-banner.jpg', false);
+        $response->assertSee('images/opt/spy-hero-banner-500.webp', false);
         $response->assertSee('images/opt/spy-hero-banner-800.webp', false);
         $response->assertSee('fonts/onest-latin.woff2', false);
         $response->assertDontSee('fonts.googleapis.com', false);
@@ -128,6 +129,11 @@ class LandingAndAdminTest extends TestCase
         $robots = $this->get('/robots.txt');
         $robots->assertOk();
         $robots->assertSee('Disallow: /admin');
+
+        $llms = $this->get('/llms.txt');
+        $llms->assertOk();
+        $llms->assertSee('Bihar Private Detective Agency');
+        $llms->assertSee('/personal-detective', false);
     }
 
     public function test_testimonials_and_office_map_render_once_on_every_public_page(): void

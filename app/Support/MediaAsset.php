@@ -32,13 +32,18 @@ class MediaAsset
             $entry = $manifest[$basename];
             $fullWebp = asset((string) $entry['webp']);
             $smallWebp = asset((string) $entry['webp_800']);
+            $mobileWebp = isset($entry['webp_500']) ? asset((string) $entry['webp_500']) : null;
+
+            $srcset = $mobileWebp
+                ? "{$mobileWebp} 500w, {$smallWebp} 800w, {$fullWebp} {$entry['width']}w"
+                : "{$smallWebp} 800w, {$fullWebp} {$entry['width']}w";
 
             return [
                 'src' => $src,
-                'webp_srcset' => "{$smallWebp} 800w, {$fullWebp} {$entry['width']}w",
+                'webp_srcset' => $srcset,
                 'width' => (int) $entry['width'],
                 'height' => (int) $entry['height'],
-                'preload_webp' => $smallWebp,
+                'preload_webp' => $mobileWebp ?: $smallWebp,
             ];
         }
 
