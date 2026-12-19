@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="shieldGrad" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A685B"/>
+      <stop offset="100%" stop-color="#0E2823"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD15C"/>
+      <stop offset="50%" stop-color="#FFAC00"/>
+      <stop offset="100%" stop-color="#D98A00"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Shield -->
+  <path d="M32 3L56 12.5V29.5C56 44.6 45.8 56.2 32 61C18.2 56.2 8 44.6 8 29.5V12.5L32 3Z" fill="url(#shieldGrad)" stroke="url(#goldGrad)" stroke-width="3"/>
+  <!-- Inner Shield Hairline -->
+  <path d="M32 8.5L50.5 16V29.2C50.5 41.3 42.6 50.6 32 54.8C21.4 50.6 13.5 41.3 13.5 29.2V16L32 8.5Z" stroke="#FFAC00" stroke-opacity="0.35" stroke-width="1.2"/>
+  <!-- Spy Hat Silhouette Top Accent -->
+  <path d="M21 23.5C24.5 21.8 39.5 21.8 43 23.5L39.2 18.2C38.4 17.1 36.2 17 34.4 17.7L32 18.6L29.6 17.7C27.8 17 25.6 17.1 24.8 18.2L21 23.5Z" fill="#FFAC00"/>
+  <path d="M18.5 24.4C24.2 22.8 39.8 22.8 45.5 24.4C45.8 24.5 45.9 25 45.4 25.2C40.1 24.1 23.9 24.1 18.6 25.2C18.1 25 18.2 24.5 18.5 24.4Z" fill="#FFD15C"/>
+  <!-- Magnifying Glass / Eye of Truth -->
+  <circle cx="30" cy="35" r="8.5" fill="#0B1F1B" stroke="url(#goldGrad)" stroke-width="2.6"/>
+  <circle cx="30" cy="35" r="3.2" fill="#FFAC00"/>
+  <circle cx="28.8" cy="33.8" r="1.1" fill="#FFFFFF"/>
+  <!-- Magnifier Handle -->
+  <path d="M36.3 41.3L42.8 47.8" stroke="url(#goldGrad)" stroke-width="3.6" stroke-linecap="round"/>
+</svg>
