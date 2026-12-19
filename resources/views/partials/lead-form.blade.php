@@ -66,14 +66,13 @@
         <div class="grid gap-3.5 sm:grid-cols-2">
             <div>
                 <label for="lead-email" class="block text-xs font-bold text-[#1F1F1F] sm:text-sm">
-                    Email Address <span aria-hidden="true" class="text-rose-600">*</span>
+                    Email Address <span class="font-normal text-[#575C67]">(Optional)</span>
                 </label>
                 <input
                     type="email"
                     id="lead-email"
                     name="email"
                     value="{{ old('email') }}"
-                    required
                     autocomplete="email"
                     autocorrect="off"
                     autocapitalize="none"

@@ -77,7 +77,7 @@
                         <tr class="transition hover:bg-slate-50/80">
                             <td class="px-6 py-4">
                                 <p class="font-bold text-slate-950">{{ $lead->name }}</p>
-                                <p class="text-xs text-slate-500">{{ $lead->email }} @if($lead->company) &middot; {{ $lead->company }} @endif</p>
+                                <p class="text-xs text-slate-500">{{ $lead->email ?: ($lead->phone ?: 'No email') }} @if($lead->company) &middot; {{ $lead->company }} @endif</p>
                             </td>
                             <td class="px-6 py-4 text-slate-700">{{ $lead->service_interest ?: 'General Inquiry' }}</td>
                             <td class="px-6 py-4">

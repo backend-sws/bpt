@@ -58,7 +58,7 @@
                         <tr class="transition hover:bg-slate-50/70">
                             <td class="px-6 py-4">
                                 <p class="font-bold text-slate-950">{{ $lead->name }}</p>
-                                <p class="text-xs text-slate-500">{{ $lead->email }}</p>
+                                <p class="text-xs text-slate-500">{{ $lead->email ?: 'No email provided' }}</p>
                             </td>
                             <td class="px-6 py-4 text-slate-700">{{ $lead->phone ?: '—' }}</td>
                             <td class="px-6 py-4">

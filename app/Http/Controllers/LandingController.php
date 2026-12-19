@@ -110,8 +110,8 @@ class LandingController extends Controller
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
-            'email' => ['required', 'email', 'max:160'],
-            'phone' => ['nullable', 'string', 'max:40'],
+            'email' => ['nullable', 'email', 'max:160'],
+            'phone' => ['required', 'string', 'max:40'],
             'company' => ['nullable', 'string', 'max:120'],
             'service_interest' => ['nullable', 'string', 'max:120'],
             'budget_range' => ['nullable', 'string', 'max:80'],

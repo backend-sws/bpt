@@ -16,7 +16,11 @@
                 <div>
                     <h2 class="text-xl font-extrabold text-slate-950">{{ $lead->name }}</h2>
                     <p class="mt-1 text-sm text-slate-600">
-                        <a href="mailto:{{ $lead->email }}" class="text-blue-700 hover:underline">{{ $lead->email }}</a>
+                        @if($lead->email)
+                            <a href="mailto:{{ $lead->email }}" class="text-blue-700 hover:underline">{{ $lead->email }}</a>
+                        @else
+                            <span class="text-slate-400">No email provided</span>
+                        @endif
                         @if($lead->phone) &middot; <a href="tel:{{ $lead->phone }}" class="hover:underline">{{ $lead->phone }}</a> @endif
                     </p>
                     @if($lead->phone)

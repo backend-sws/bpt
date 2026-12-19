@@ -180,6 +180,21 @@ class LandingAndAdminTest extends TestCase
             'status' => 'new',
         ]);
 
+        // Email is optional: lead without email succeeds cleanly
+        $phoneOnlyResponse = $this->postJson('/leads', [
+            'name' => 'Amit Kumar',
+            'email' => '',
+            'phone' => '+91 9123456789',
+            'company' => 'Ranchi',
+            'service_interest' => 'Personal Detective',
+        ]);
+        $phoneOnlyResponse->assertCreated();
+        $this->assertDatabaseHas('leads', [
+            'name' => 'Amit Kumar',
+            'email' => null,
+            'phone' => '+91 9123456789',
+        ]);
+
         $botResponse = $this->postJson('/leads', [
             'name' => 'Spam Bot',
             'email' => 'bot@spam.test',
