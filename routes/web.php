@@ -43,7 +43,9 @@ Route::get('/media/{path}', function (string $path) {
     $cleanPath = ltrim($path, '/');
     abort_if(str_contains($cleanPath, '..') || ! Storage::disk('public')->exists($cleanPath), 404);
 
-    return Storage::disk('public')->response($cleanPath);
+    return Storage::disk('public')->response($cleanPath, null, [
+        'Cache-Control' => 'public, max-age=31536000, immutable',
+    ]);
 })->where('path', '.*')->name('media.serve');
 
 // Admin Authentication & Panel

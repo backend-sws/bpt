@@ -49,54 +49,62 @@
             </div>
         </div>
 
-        <div class="relative isolate h-[360px] w-full overflow-hidden bg-slate-100 sm:h-[420px] lg:col-span-7 lg:h-auto lg:min-h-[460px]" data-map-widget>
-            <div class="absolute right-3 top-3 z-[800] inline-flex items-center rounded-full border border-slate-200/90 bg-white/95 p-1 shadow-md backdrop-blur-sm">
-                <button
-                    type="button"
-                    data-map-tab="interactive"
-                    aria-pressed="true"
-                    class="rounded-full bg-[#122F2A] px-3 py-1 text-[11px] font-bold text-white transition"
-                >
-                    Street Map
-                </button>
-                <button
-                    type="button"
-                    data-map-tab="google"
-                    aria-pressed="false"
-                    class="rounded-full px-3 py-1 text-[11px] font-bold text-[#122F2A] transition hover:bg-slate-100"
-                >
-                    Google Maps
-                </button>
+        <div class="flex flex-col bg-slate-100 lg:col-span-7" data-map-widget>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#D8DDE1] bg-white px-4 py-2.5">
+                <span class="flex items-center gap-2 text-xs font-bold text-[#122F2A]">
+                    <span class="h-2 w-2 rounded-full bg-[#1A685B]" aria-hidden="true"></span>
+                    <span>Interactive Map &middot; Mithapur, Patna</span>
+                </span>
+                <div class="inline-flex items-center rounded-full border border-[#D8DDE1] bg-[#F9FDF7] p-0.5">
+                    <button
+                        type="button"
+                        data-map-tab="interactive"
+                        aria-pressed="true"
+                        class="rounded-full bg-[#122F2A] px-3 py-1 text-xs font-bold text-white transition"
+                    >
+                        Street Map
+                    </button>
+                    <button
+                        type="button"
+                        data-map-tab="google"
+                        aria-pressed="false"
+                        class="rounded-full px-3 py-1 text-xs font-bold text-[#122F2A] transition hover:bg-slate-100"
+                    >
+                        Google Maps
+                    </button>
+                </div>
             </div>
 
-            <div data-map-pane="interactive" class="absolute inset-0 h-full w-full">
-                <div
-                    id="office-interactive-map"
-                    data-office-map
-                    data-lat="25.59626"
-                    data-lng="85.14129"
-                    data-zoom="15"
-                    data-site-name="{{ $siteName }}"
-                    data-address="{{ $address }}"
-                    data-phone="{{ $rawPhone }}"
-                    data-directions-url="{{ $directionsUrl }}"
-                    class="h-full w-full"
-                    aria-label="{{ $siteName }} Patna Head Office Interactive Map"
-                ></div>
-            </div>
+            <div class="relative isolate h-[340px] w-full flex-1 overflow-hidden bg-slate-100 sm:h-[380px] lg:min-h-[420px]">
+                <div data-map-pane="interactive" class="absolute inset-0 h-full w-full">
+                    <div
+                        id="office-interactive-map"
+                        data-office-map
+                        data-lat="25.59626"
+                        data-lng="85.14129"
+                        data-zoom="15"
+                        data-site-name="{{ $siteName }}"
+                        data-address="{{ $address }}"
+                        data-phone="{{ $rawPhone }}"
+                        data-directions-url="{{ $directionsUrl }}"
+                        class="h-full w-full"
+                        aria-label="{{ $siteName }} Patna Head Office Interactive Map"
+                    ></div>
+                </div>
 
-            <div data-map-pane="google" class="absolute inset-0 hidden h-full w-full bg-slate-100">
-                <iframe
-                    data-map-iframe
-                    data-src="{{ $mapEmbedUrl }}"
-                    title="{{ $siteName }} Patna Head Office Location Map"
-                    width="100%"
-                    height="100%"
-                    style="border: 0; width: 100%; height: 100%; display: block;"
-                    class="h-full w-full border-0"
-                    referrerpolicy="no-referrer-when-downgrade"
-                    allowfullscreen
-                ></iframe>
+                <div data-map-pane="google" class="absolute inset-0 hidden h-full w-full bg-slate-100">
+                    <iframe
+                        data-map-iframe
+                        data-src="{{ $mapEmbedUrl }}"
+                        title="{{ $siteName }} Patna Head Office Location Map"
+                        width="100%"
+                        height="100%"
+                        style="border: 0; width: 100%; height: 100%; display: block;"
+                        class="h-full w-full border-0"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen
+                    ></iframe>
+                </div>
             </div>
         </div>
     </div>
