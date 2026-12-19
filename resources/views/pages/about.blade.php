@@ -1,8 +1,34 @@
 @extends('layouts.public')
+@section('lcp_image', asset('images/spy-magnifying-clue.jpg'))
 
 @section('meta_title', 'About Us | ' . ($settings['site_name'] ?: 'Bihar Private Detective Agency'))
 @section('meta_description', 'Learn about Bihar Private Detective Agency with 7+ years of proven experience in personal, matrimonial, surveillance & corporate investigations in Patna & Ranchi.')
 @section('canonical', url('/about'))
+
+@php
+    $aboutSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'AboutPage',
+                'name' => 'About ' . ($settings['site_name'] ?: 'Bihar Private Detective Agency'),
+                'url' => url('/about'),
+                'description' => 'Learn about Bihar Private Detective Agency with 7+ years of proven experience across Patna, Ranchi, Bihar and Jharkhand.',
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => url('/')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'About Us', 'item' => url('/about')],
+                ],
+            ],
+        ],
+    ];
+@endphp
+
+@push('schema')
+    <script type="application/ld+json">{!! json_encode($aboutSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @php
     $rawPhone = $settings['contact_phone'] ?: '+91 9471389136';
@@ -11,11 +37,11 @@
 
 @section('content')
     <section class="relative overflow-hidden bg-[#122F2A] py-16 text-white">
-        <img src="{{ asset('images/spy-magnifying-clue.jpg') }}" alt="About Bihar Private Detective Agency" class="absolute inset-0 h-full w-full object-cover opacity-45">
+        <x-picture :src="asset('images/spy-magnifying-clue.jpg')" alt="About Bihar Private Detective Agency" class="absolute inset-0 h-full w-full object-cover opacity-45" sizes="100vw" :lcp="true" />
         <div class="absolute inset-0 bg-[#122F2A]/80" aria-hidden="true"></div>
 
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-4 text-xs font-semibold text-emerald-100/80">
+            <nav aria-label="Breadcrumb" class="mb-4 text-xs font-semibold text-emerald-100">
                 <a href="{{ route('landing') }}" class="hover:text-[#FFAC00]">Home</a>
                 <span class="mx-2">/</span>
                 <span class="text-white">About Us</span>
@@ -33,7 +59,7 @@
     <section class="mx-auto max-w-7xl space-y-16 px-4 py-16 sm:px-6 lg:px-8">
         <div class="grid items-center gap-12 lg:grid-cols-12">
             <div class="overflow-hidden rounded-3xl shadow-xl lg:col-span-6">
-                <img src="{{ asset('images/faq-investigator.jpg') }}" alt="Senior private investigator consultation" class="h-[380px] w-full object-cover">
+                <x-picture :src="asset('images/faq-investigator.jpg')" alt="Senior private investigator consultation" class="h-[380px] w-full object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
             </div>
 
             <div class="space-y-4 lg:col-span-6">

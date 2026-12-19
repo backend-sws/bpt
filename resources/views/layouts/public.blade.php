@@ -23,6 +23,9 @@
 
     $navServices = \App\Models\Service::query()->where('is_published', true)->orderBy('sort_order')->get();
     $topLocations = \App\Models\Location::query()->where('is_published', true)->orderBy('sort_order')->limit(12)->get();
+
+    $lcpImageSrc = trim($__env->yieldContent('lcp_image'));
+    $lcpImageMeta = $lcpImageSrc !== '' ? \App\Support\MediaAsset::resolve($lcpImageSrc) : null;
 @endphp
 <!DOCTYPE html>
 <html lang="en">
@@ -58,11 +61,20 @@
     <meta name="twitter:description" content="{{ $metaDescription }}">
     <meta name="twitter:image" content="{{ $ogImageUrl }}">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/onest-latin.woff2') }}" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/nunito-sans-latin.woff2') }}" crossorigin>
+    @if($lcpImageMeta && $lcpImageMeta['webp_srcset'])
+        <link rel="preload" as="image" type="image/webp" imagesrcset="{{ $lcpImageMeta['webp_srcset'] }}" imagesizes="100vw" fetchpriority="high">
+    @elseif($lcpImageSrc !== '')
+        <link rel="preload" as="image" href="{{ $lcpImageSrc }}" fetchpriority="high">
+    @endif
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @if(! \Illuminate\Support\Facades\Vite::isRunningHot() && is_file(public_path('build/manifest.json')))
+        <style>{!! \Illuminate\Support\Facades\Vite::content('resources/css/app.css') !!}</style>
+        @vite(['resources/js/app.js'])
+    @else
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @endif
 
     @stack('schema')
 
@@ -82,18 +94,18 @@
     </a>
 
     <!-- Clean Single-Line Top Helpline Strip (Desktop & Tablet) -->
-    <div class="hidden bg-[#122F2A] text-xs text-emerald-100/90 md:block">
+    <div class="hidden bg-[#122F2A] text-xs text-emerald-100 md:block">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
             <div class="flex items-center gap-6">
                 <a href="mailto:{{ $settings['contact_email'] }}" class="flex items-center gap-1.5 transition hover:text-[#FFAC00]">
                     <span class="h-1.5 w-1.5 rounded-full bg-[#FFAC00]" aria-hidden="true"></span>
                     <span>{{ $settings['contact_email'] }}</span>
                 </a>
-                <span class="hidden lg:inline text-emerald-100/70">Patna HQ (Mithapur) &amp; Ranchi Regional Desk &middot; 100% Confidential</span>
+                <span class="hidden lg:inline text-emerald-50">Patna HQ (Mithapur) &amp; Ranchi Regional Desk &middot; 100% Confidential</span>
             </div>
             <div class="flex items-center gap-5">
                 <a href="{{ $telHref }}" class="font-bold text-[#FFAC00] hover:underline">24/7 Helpline: {{ $rawPhone }}</a>
-                <a href="{{ route('admin.login') }}" class="text-emerald-100/80 transition hover:text-white">Admin</a>
+                <a href="{{ route('admin.login') }}" class="text-emerald-100 transition hover:text-white">Admin</a>
             </div>
         </div>
     </div>
@@ -103,7 +115,7 @@
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
             <a href="{{ route('landing') }}" class="flex min-w-0 items-center gap-2.5">
                 @if($logoUrl)
-                    <img src="{{ $logoUrl }}" alt="{{ $siteName }} logo" class="h-9 w-auto max-w-[150px] shrink-0 object-contain sm:h-10" fetchpriority="high">
+                    <img src="{{ $logoUrl }}" alt="{{ $siteName }} logo" width="40" height="40" class="h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10" fetchpriority="high">
                 @else
                     <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1A685B] text-[#FFAC00] shadow-xs sm:h-10 sm:w-10" aria-hidden="true">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -195,7 +207,7 @@
         <div class="flex items-center justify-between gap-3 border-b border-[#D8DDE1]/80 bg-[#122F2A] px-5 py-4 text-white">
             <a href="{{ route('landing') }}" class="flex min-w-0 items-center gap-2.5">
                 @if($logoUrl)
-                    <img src="{{ $logoUrl }}" alt="{{ $siteName }} logo" class="h-8 w-auto max-w-[120px] shrink-0 object-contain">
+                    <img src="{{ $logoUrl }}" alt="{{ $siteName }} logo" width="32" height="32" class="h-8 w-8 shrink-0 object-contain">
                 @endif
                 <div class="min-w-0 leading-tight">
                     <span class="font-display block truncate text-sm font-bold text-white">{{ $siteName }}</span>
@@ -310,45 +322,45 @@
             <div>
                 <div class="flex items-center gap-3">
                     @if($logoUrl)
-                        <img src="{{ $logoUrl }}" alt="{{ $siteName }} logo" class="h-10 w-auto max-w-[160px] object-contain" loading="lazy">
+                        <img src="{{ $logoUrl }}" alt="{{ $siteName }} logo" width="40" height="40" class="h-10 w-10 shrink-0 object-contain" loading="lazy" decoding="async">
                     @endif
                     <span class="font-display text-lg font-bold text-white">{{ $siteName }}</span>
                 </div>
-                <p class="mt-4 text-sm leading-relaxed text-emerald-100/80">
+                <p class="mt-4 text-sm leading-relaxed text-emerald-100">
                     7+ years of proven field experience. 100% confidential personal, matrimonial, surveillance &amp; corporate investigation across Patna, Ranchi, Bihar &amp; Jharkhand.
                 </p>
                 <div class="mt-5 space-y-2 text-sm">
-                    <p><strong class="text-white">Helpline:</strong> <a href="{{ $telHref }}" class="font-bold text-[#FFAC00] hover:underline">{{ $rawPhone }}</a></p>
-                    <p><strong class="text-white">Email:</strong> <a href="mailto:{{ $settings['contact_email'] }}" class="hover:text-[#FFAC00]">{{ $settings['contact_email'] }}</a></p>
+                    <p><strong class="text-white">Helpline:</strong> <a href="{{ $telHref }}" class="inline-block py-0.5 font-bold text-[#FFAC00] hover:underline">{{ $rawPhone }}</a></p>
+                    <p><strong class="text-white">Email:</strong> <a href="mailto:{{ $settings['contact_email'] }}" class="inline-block py-0.5 text-emerald-100 hover:text-[#FFAC00]">{{ $settings['contact_email'] }}</a></p>
                     <p><strong class="text-white">Branch:</strong> {{ $settings['address'] }}</p>
                 </div>
             </div>
 
             <div>
                 <h2 class="font-display text-base font-bold text-white">Investigation Services</h2>
-                <ul class="mt-4 space-y-2 text-sm text-emerald-100/80">
+                <ul class="mt-4 space-y-1.5 text-sm text-emerald-100">
                     @foreach($navServices->take(6) as $svc)
-                        <li><a href="{{ url('/' . $svc->slug) }}" class="transition hover:text-[#FFAC00]">{{ $svc->title }}</a></li>
+                        <li><a href="{{ url('/' . $svc->slug) }}" class="inline-block py-1 transition hover:text-[#FFAC00]">{{ $svc->title }}</a></li>
                     @endforeach
                 </ul>
             </div>
 
             <div>
                 <h2 class="font-display text-base font-bold text-white">Quick Links &amp; Blogs</h2>
-                <ul class="mt-4 space-y-2 text-sm text-emerald-100/80">
-                    <li><a href="{{ route('services.index') }}" class="transition hover:text-[#FFAC00]">All Services</a></li>
-                    <li><a href="{{ route('locations.index') }}" class="transition hover:text-[#FFAC00]">All Locations</a></li>
-                    <li><a href="{{ route('blog.index') }}" class="transition hover:text-[#FFAC00]">Investigation Blogs</a></li>
-                    <li><a href="{{ route('contact.show') }}" class="transition hover:text-[#FFAC00]">Contact Us</a></li>
-                    <li><a href="{{ route('admin.login') }}" class="font-bold text-[#FFAC00] hover:underline">Admin Panel</a></li>
+                <ul class="mt-4 space-y-1.5 text-sm text-emerald-100">
+                    <li><a href="{{ route('services.index') }}" class="inline-block py-1 transition hover:text-[#FFAC00]">All Services</a></li>
+                    <li><a href="{{ route('locations.index') }}" class="inline-block py-1 transition hover:text-[#FFAC00]">All Locations</a></li>
+                    <li><a href="{{ route('blog.index') }}" class="inline-block py-1 transition hover:text-[#FFAC00]">Investigation Blogs</a></li>
+                    <li><a href="{{ route('contact.show') }}" class="inline-block py-1 transition hover:text-[#FFAC00]">Contact Us</a></li>
+                    <li><a href="{{ route('admin.login') }}" class="inline-block py-1 font-bold text-[#FFAC00] hover:underline">Admin Panel</a></li>
                 </ul>
             </div>
 
             <div>
                 <h2 class="font-display text-base font-bold text-white">Top Locations</h2>
-                <ul class="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-emerald-100/80">
+                <ul class="mt-4 grid grid-cols-2 gap-x-3 gap-y-1 text-sm text-emerald-100">
                     @foreach($topLocations as $loc)
-                        <li><a href="{{ route('locations.show', $loc->slug) }}" class="transition hover:text-[#FFAC00]">{{ $loc->name }}</a></li>
+                        <li><a href="{{ route('locations.show', $loc->slug) }}" class="inline-block py-1 transition hover:text-[#FFAC00]">{{ $loc->name }}</a></li>
                     @endforeach
                 </ul>
             </div>
@@ -408,75 +420,5 @@
         </a>
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const menuBtn = document.getElementById('mobile-menu-btn');
-            const closeBtn = document.getElementById('mobile-menu-close');
-            const drawer = document.getElementById('mobile-nav-drawer');
-            const backdrop = document.getElementById('mobile-nav-backdrop');
-            const iconOpen = document.getElementById('mobile-menu-icon-open');
-            const iconClose = document.getElementById('mobile-menu-icon-close');
-
-            const setDrawerOpen = (open) => {
-                if (!drawer || !backdrop || !menuBtn) return;
-                menuBtn.setAttribute('aria-expanded', String(open));
-                drawer.classList.toggle('translate-x-full', !open);
-                backdrop.classList.toggle('hidden', !open);
-                iconOpen?.classList.toggle('hidden', open);
-                iconClose?.classList.toggle('hidden', !open);
-                document.body.classList.toggle('overflow-hidden', open);
-            };
-
-            menuBtn?.addEventListener('click', () => {
-                const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
-                setDrawerOpen(!isOpen);
-            });
-            closeBtn?.addEventListener('click', () => setDrawerOpen(false));
-            backdrop?.addEventListener('click', () => setDrawerOpen(false));
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') setDrawerOpen(false);
-            });
-
-            const form = document.getElementById('conversion-lead-form');
-            const statusBox = document.getElementById('lead-ajax-status');
-            const submitBtn = document.getElementById('lead-submit-btn');
-
-            if (form && statusBox && submitBtn) {
-                form.addEventListener('submit', async (event) => {
-                    event.preventDefault();
-                    submitBtn.disabled = true;
-                    const originalText = submitBtn.textContent;
-                    submitBtn.textContent = 'Submitting securely...';
-                    statusBox.className = 'mb-4 hidden rounded-2xl px-4 py-3 text-sm font-medium';
-
-                    try {
-                        const response = await fetch(form.action, {
-                            method: 'POST',
-                            headers: {
-                                'Accept': 'application/json',
-                                'X-Requested-With': 'XMLHttpRequest',
-                            },
-                            body: new FormData(form),
-                        });
-                        const data = await response.json();
-                        if (!response.ok) {
-                            const firstError = data.errors ? Object.values(data.errors)[0][0] : (data.message || 'Please check your inputs.');
-                            statusBox.textContent = firstError;
-                            statusBox.className = 'mb-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700';
-                        } else {
-                            form.reset();
-                            statusBox.textContent = data.message || 'Thank you! Your confidential inquiry has been received.';
-                            statusBox.className = 'mb-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800';
-                        }
-                    } catch {
-                        form.submit();
-                    } finally {
-                        submitBtn.disabled = false;
-                        submitBtn.textContent = originalText;
-                    }
-                });
-            }
-        });
-    </script>
 </body>
 </html>

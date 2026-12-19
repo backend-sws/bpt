@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('lcp_image', $post->imageUrl())
 
 @section('meta_title', $post->meta_title ?: $post->title)
 @section('meta_description', $post->meta_description ?: $post->excerpt)
@@ -42,11 +43,11 @@
 
 @section('content')
     <section class="relative overflow-hidden bg-[#122F2A] py-16 text-white">
-        <img src="{{ $post->imageUrl() }}" alt="{{ $post->title }}" class="absolute inset-0 h-full w-full object-cover opacity-45">
+        <x-picture :src="$post->imageUrl()" :alt="$post->title" class="absolute inset-0 h-full w-full object-cover opacity-45" sizes="100vw" :lcp="true" />
         <div class="absolute inset-0 bg-[#122F2A]/85" aria-hidden="true"></div>
 
         <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-4 text-xs font-semibold text-emerald-100/80">
+            <nav aria-label="Breadcrumb" class="mb-4 text-xs font-semibold text-emerald-100">
                 <a href="{{ route('landing') }}" class="hover:text-[#FFAC00]">Home</a>
                 <span class="mx-2">/</span>
                 <a href="{{ route('blog.index') }}" class="hover:text-[#FFAC00]">Blogs</a>
@@ -66,7 +67,7 @@
         <div class="grid gap-10 lg:grid-cols-12">
             <article class="space-y-6 lg:col-span-7">
                 <div class="overflow-hidden rounded-3xl shadow-md">
-                    <img src="{{ $post->imageUrl() }}" alt="{{ $post->title }}" class="h-72 w-full object-cover sm:h-96">
+                    <x-picture :src="$post->imageUrl()" :alt="$post->title" class="h-72 w-full object-cover sm:h-96" sizes="(max-width: 1024px) 100vw, 58vw" />
                 </div>
 
                 <p class="rounded-2xl border border-[#D8DDE1] bg-[#F9FDF7] p-5 text-base font-semibold text-[#1F1F1F]">

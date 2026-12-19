@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('lcp_image', asset('images/spy-hero-banner.jpg'))
 
 @php
     $siteName = $settings['site_name'] ?: 'Bihar Private Detective Agency';
@@ -74,12 +75,13 @@
 @section('content')
     <!-- Vivid Spy Detective Hero Banner (Donix Layout + Visible Spy Photography) -->
     <section class="relative overflow-hidden bg-[#0E2420] text-white">
-        <img
-            src="{{ asset('images/spy-hero-banner.jpg') }}"
+        <x-picture
+            :src="asset('images/spy-hero-banner.jpg')"
             alt="Private spy detective overlooking city street at dusk with telephoto lens"
-            fetchpriority="high"
             class="absolute inset-0 h-full w-full object-cover object-center opacity-70"
-        >
+            sizes="100vw"
+            :lcp="true"
+        />
         <div class="absolute inset-0 bg-gradient-to-r from-[#0B1F1B]/95 via-[#0F2A25]/80 to-[#122F2A]/55" aria-hidden="true"></div>
 
         <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
@@ -188,12 +190,12 @@
         <div class="grid items-center gap-12 lg:grid-cols-12">
             <div class="relative lg:col-span-6">
                 <div class="overflow-hidden rounded-3xl shadow-xl">
-                    <img
-                        src="{{ asset('images/spy-magnifying-clue.jpg') }}"
+                    <x-picture
+                        :src="asset('images/spy-magnifying-clue.jpg')"
                         alt="Detective magnifying glass over confidential dossier and fingerprint card"
                         class="h-[340px] w-full object-cover sm:h-[430px]"
-                        loading="lazy"
-                    >
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                    />
                 </div>
                 <div class="mt-4 rounded-3xl bg-[#1A685B] p-6 text-white shadow-xl sm:absolute sm:right-6 sm:-bottom-6 sm:mt-0 sm:w-64">
                     <span class="font-script block text-2xl font-bold text-[#FFAC00]">Proven Track Record</span>
@@ -322,12 +324,12 @@
                 @foreach($services as $svc)
                     <article class="group flex flex-col overflow-hidden rounded-3xl border border-[#D8DDE1]/80 bg-white shadow-xs transition hover:-translate-y-1 hover:shadow-xl">
                         <div class="relative h-52 overflow-hidden bg-slate-100">
-                            <img
-                                src="{{ $svc->imageUrl() }}"
-                                alt="{{ $svc->title }} in Patna and Ranchi"
+                            <x-picture
+                                :src="$svc->imageUrl()"
+                                :alt="$svc->title . ' in Patna and Ranchi'"
                                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                                loading="lazy"
-                            >
+                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            />
                             <span class="absolute top-4 left-4 rounded-full bg-[#1A685B] px-3.5 py-1 text-xs font-bold text-white shadow">
                                 {{ $svc->category }}
                             </span>
@@ -346,11 +348,13 @@
                             </div>
 
                             <div class="mt-5 flex items-center justify-between border-t border-[#D8DDE1]/60 pt-4">
-                                <a href="{{ url('/' . $svc->slug) }}" class="font-display inline-flex items-center gap-2 text-sm font-bold text-[#1A685B] hover:text-[#122F2A]">
-                                    <span>View Details</span>
+                                <a href="{{ url('/' . $svc->slug) }}" class="font-display inline-flex min-h-[36px] items-center gap-2 text-sm font-bold text-[#1A685B] hover:text-[#122F2A]">
+                                    <span>View Details<span class="sr-only"> about {{ $svc->title }}</span></span>
                                     <span class="flex h-6 w-6 items-center justify-center rounded-full bg-[#FFAC00] text-xs text-[#1F1F1F]" aria-hidden="true">&rarr;</span>
                                 </a>
-                                <a href="#lead-form" class="text-xs font-bold text-[#575C67] hover:text-[#1F1F1F]">Get Quote</a>
+                                <a href="#lead-form" class="inline-flex min-h-[36px] items-center text-xs font-bold text-[#575C67] hover:text-[#1F1F1F]">
+                                    Get Quote<span class="sr-only"> for {{ $svc->title }}</span>
+                                </a>
                             </div>
                         </div>
                     </article>
@@ -361,12 +365,12 @@
 
     <!-- WHAT MAKES US DIFFERENT + SPY SURVEILLANCE BANNER -->
     <section class="relative overflow-hidden bg-[#122F2A] py-16 text-white sm:py-20">
-        <img
-            src="{{ asset('images/spy-surveillance-night.jpg') }}"
+        <x-picture
+            :src="asset('images/spy-surveillance-night.jpg')"
             alt="Covert spy surveillance car with telephoto DSLR and GPS tracking system"
             class="absolute inset-0 h-full w-full object-cover opacity-50"
-            loading="lazy"
-        >
+            sizes="100vw"
+        />
         <div class="absolute inset-0 bg-gradient-to-b from-[#0E2420]/90 via-[#122F2A]/80 to-[#0E2420]/95" aria-hidden="true"></div>
 
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -439,7 +443,7 @@
             <div class="rounded-3xl border border-[#D8DDE1] bg-[#F9FDF7] p-6">
                 <div class="flex items-center justify-between gap-2">
                     <h3 class="font-display text-lg font-bold text-[#1F1F1F]">Patna, Bihar Coverage</h3>
-                    <a href="{{ route('locations.show', 'patna') }}" class="text-xs font-bold text-[#1A685B] hover:underline">Patna Page &rarr;</a>
+                    <a href="{{ route('locations.show', 'patna') }}" class="text-xs font-bold text-[#1A685B] hover:underline">Patna Agency Page &rarr;</a>
                 </div>
                 <p class="mt-2 text-sm text-[#575C67]">
                     Boring Road, Fraser Road, Bailey Road, Kankarbagh, Patliputra Colony, Rajendra Nagar, Danapur, Mithapur &amp; Exhibition Road.
@@ -449,7 +453,7 @@
             <div class="rounded-3xl border border-[#D8DDE1] bg-[#F9FDF7] p-6">
                 <div class="flex items-center justify-between gap-2">
                     <h3 class="font-display text-lg font-bold text-[#1F1F1F]">Ranchi, Jharkhand Coverage</h3>
-                    <a href="{{ route('locations.show', 'ranchi') }}" class="text-xs font-bold text-[#1A685B] hover:underline">Ranchi Page &rarr;</a>
+                    <a href="{{ route('locations.show', 'ranchi') }}" class="text-xs font-bold text-[#1A685B] hover:underline">Ranchi Agency Page &rarr;</a>
                 </div>
                 <p class="mt-2 text-sm text-[#575C67]">
                     Main Road, Lalpur, Harmu Housing Colony, Doranda, Kanke Road, Hinoo, Bariatu, Morabadi &amp; Argora.
@@ -459,9 +463,9 @@
 
         <div class="mt-8">
             <h3 class="font-display text-sm font-bold text-[#1F1F1F]">Jharkhand Cities</h3>
-            <div class="mt-3 flex flex-wrap gap-2">
+            <div class="mt-3 flex flex-wrap gap-2.5">
                 @foreach($jharkhandLocations as $loc)
-                    <a href="{{ route('locations.show', $loc->slug) }}" class="rounded-full border border-[#FFAC00] bg-[#FFAC00]/15 px-4 py-2 text-xs font-bold text-[#1F1F1F] transition hover:bg-[#FFAC00]">
+                    <a href="{{ route('locations.show', $loc->slug) }}" class="rounded-full border border-[#FFAC00] bg-[#FFAC00]/15 px-4 py-2.5 text-xs font-bold text-[#1F1F1F] transition hover:bg-[#FFAC00]">
                         Detective in {{ $loc->name }}
                     </a>
                 @endforeach
@@ -470,9 +474,9 @@
 
         <div class="mt-8">
             <h3 class="font-display text-sm font-bold text-[#1F1F1F]">All Districts of Bihar</h3>
-            <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            <div class="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
                 @foreach($biharLocations as $loc)
-                    <a href="{{ route('locations.show', $loc->slug) }}" class="truncate rounded-full border border-[#D8DDE1] bg-white px-3 py-2 text-center text-xs font-semibold text-[#1F1F1F] transition hover:border-[#1A685B] hover:bg-[#1A685B] hover:text-white">
+                    <a href="{{ route('locations.show', $loc->slug) }}" class="truncate rounded-full border border-[#D8DDE1] bg-white px-3 py-2.5 text-center text-xs font-semibold text-[#1F1F1F] transition hover:border-[#1A685B] hover:bg-[#1A685B] hover:text-white">
                         {{ $loc->name }}
                     </a>
                 @endforeach
@@ -500,7 +504,7 @@
                     @foreach($blogs as $post)
                         <article class="group flex flex-col overflow-hidden rounded-3xl border border-[#D8DDE1] bg-white shadow-xs transition hover:-translate-y-1 hover:shadow-lg">
                             <div class="relative h-48 overflow-hidden bg-slate-100">
-                                <img src="{{ $post->imageUrl() }}" alt="{{ $post->title }}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy">
+                                <x-picture :src="$post->imageUrl()" :alt="$post->title" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 33vw" />
                                 <span class="absolute top-3 left-3 rounded-full bg-[#1A685B] px-3 py-1 text-[11px] font-bold text-white">
                                     {{ $post->category }}
                                 </span>
@@ -517,7 +521,7 @@
                                 </div>
                                 <div class="mt-5 border-t border-[#D8DDE1]/60 pt-4">
                                     <a href="{{ route('blog.show', $post->slug) }}" class="font-display text-sm font-bold text-[#1A685B] hover:underline">
-                                        Read Full Article &rarr;
+                                        Read Guide<span class="sr-only">: {{ $post->title }}</span> &rarr;
                                     </a>
                                 </div>
                             </div>
@@ -533,12 +537,12 @@
         <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div class="lg:col-span-5">
                 <div class="overflow-hidden rounded-3xl shadow-lg">
-                    <img
-                        src="{{ asset('images/spy-forensics-desk.jpg') }}"
+                    <x-picture
+                        :src="asset('images/spy-forensics-desk.jpg')"
                         alt="Digital forensics and confidential investigation evidence desk"
                         class="h-[340px] w-full object-cover sm:h-[400px]"
-                        loading="lazy"
-                    >
+                        sizes="(max-width: 1024px) 100vw, 42vw"
+                    />
                 </div>
             </div>
 

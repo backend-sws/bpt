@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('lcp_image', asset('images/spy-hero-banner.jpg'))
 
 @section('meta_title', $location->meta_title ?: ($location->headline ?: "Best Private Detective Agency in {$location->name}, {$location->state}"))
 @section('meta_description', $location->meta_description ?: $location->note)
@@ -44,11 +45,11 @@
 
 @section('content')
     <section class="relative overflow-hidden bg-[#122F2A] py-16 text-white">
-        <img src="{{ asset('images/spy-hero-banner.jpg') }}" alt="Best Private Detective Agency in {{ $cityName }}" class="absolute inset-0 h-full w-full object-cover opacity-50">
+        <x-picture :src="asset('images/spy-hero-banner.jpg')" alt="Best Private Detective Agency in {{ $cityName }}" class="absolute inset-0 h-full w-full object-cover opacity-50" sizes="100vw" :lcp="true" />
         <div class="absolute inset-0 bg-[#122F2A]/80" aria-hidden="true"></div>
 
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-4 text-xs font-semibold text-emerald-100/80">
+            <nav aria-label="Breadcrumb" class="mb-4 text-xs font-semibold text-emerald-100">
                 <a href="{{ route('landing') }}" class="hover:text-[#FFAC00]">Home</a>
                 <span class="mx-2">/</span>
                 <a href="{{ route('locations.index') }}" class="hover:text-[#FFAC00]">Locations</a>

@@ -1,8 +1,23 @@
 @extends('layouts.public')
+@section('lcp_image', asset('images/faq-investigator.jpg'))
 
 @section('meta_title', 'Contact Us | ' . ($settings['site_name'] ?: 'Bihar Private Detective Agency') . ' - Patna & Ranchi')
 @section('meta_description', 'Contact Bihar Private Detective Agency in Patna (Mithapur) & Ranchi Desk. Call +91 9471389136 or email support@biharprivatedetective.in for a 100% confidential consultation.')
 @section('canonical', url('/contact'))
+
+@php
+    $contactSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'ContactPage',
+        'name' => 'Contact ' . ($settings['site_name'] ?: 'Bihar Private Detective Agency'),
+        'url' => url('/contact'),
+        'description' => '24/7 confidential consultation desk for Patna Head Office and Ranchi Desk.',
+    ];
+@endphp
+
+@push('schema')
+    <script type="application/ld+json">{!! json_encode($contactSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @php
     $rawPhone = $settings['contact_phone'] ?: '+91 9471389136';
@@ -16,11 +31,11 @@
 
 @section('content')
     <section class="relative overflow-hidden bg-[#122F2A] py-16 text-white">
-        <img src="{{ asset('images/faq-investigator.jpg') }}" alt="Contact Bihar Private Detective Agency" class="absolute inset-0 h-full w-full object-cover opacity-25">
+        <x-picture :src="asset('images/faq-investigator.jpg')" alt="Contact Bihar Private Detective Agency" class="absolute inset-0 h-full w-full object-cover opacity-25" sizes="100vw" :lcp="true" />
         <div class="absolute inset-0 bg-[#122F2A]/85" aria-hidden="true"></div>
 
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-4 text-xs font-semibold text-emerald-100/80">
+            <nav aria-label="Breadcrumb" class="mb-4 text-xs font-semibold text-emerald-100">
                 <a href="{{ route('landing') }}" class="hover:text-[#FFAC00]">Home</a>
                 <span class="mx-2">/</span>
                 <span class="text-white">Contact Us</span>
@@ -39,7 +54,7 @@
         <div class="grid gap-10 lg:grid-cols-12">
             <div class="space-y-6 lg:col-span-5">
                 <div class="overflow-hidden rounded-3xl border border-[#D8DDE1] bg-white shadow-sm">
-                    <img src="{{ asset('images/about-office.jpg') }}" alt="Patna Head Office consultation room" class="h-48 w-full object-cover">
+                    <x-picture :src="asset('images/about-office.jpg')" alt="Patna Head Office consultation room" class="h-48 w-full object-cover" sizes="(max-width: 1024px) 100vw, 42vw" />
                     <div class="p-6">
                         <h2 class="font-display text-xl font-bold text-[#1F1F1F]">Patna Head Office &amp; Ranchi Desk</h2>
                         <dl class="mt-4 space-y-4 text-sm text-[#575C67]">

@@ -51,6 +51,9 @@ class LandingAndAdminTest extends TestCase
         $response->assertSee('What Makes Bihar Private Detective Agency Different?');
         $response->assertSee('Personal Detective Service');
         $response->assertSee('images/spy-hero-banner.jpg', false);
+        $response->assertSee('images/opt/spy-hero-banner-800.webp', false);
+        $response->assertSee('fonts/onest-latin.woff2', false);
+        $response->assertDontSee('fonts.googleapis.com', false);
         $response->assertSee('images/spy-magnifying-clue.jpg', false);
         $response->assertSee('images/spy-surveillance-night.jpg', false);
         $response->assertSee('office-interactive-map', false);
@@ -144,6 +147,11 @@ class LandingAndAdminTest extends TestCase
         foreach ($pages as $url) {
             $response = $this->get($url);
             $response->assertOk();
+            $response->assertHeader('X-Content-Type-Options', 'nosniff');
+            $response->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+            $response->assertSee('<link rel="canonical"', false);
+            $response->assertSee('<meta name="description"', false);
+            $response->assertSee('application/ld+json', false);
             $response->assertSee('id="testimonials"', false);
             $response->assertSee('Client Testimonials', false);
             $response->assertSee('id="office-map"', false);

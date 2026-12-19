@@ -1,8 +1,23 @@
 @extends('layouts.public')
+@section('lcp_image', asset('images/spy-surveillance-night.jpg'))
 
 @section('meta_title', 'Detective Agency in Patna, Ranchi, Bihar & Jharkhand | ' . ($settings['site_name'] ?: 'Bihar Private Detective Agency'))
 @section('meta_description', 'Find trusted private detective services in Patna, Ranchi, Jamshedpur, Dhanbad, Gaya, Muzaffarpur, Bhagalpur, Darbhanga, and all 44 Bihar & Jharkhand hubs. Call +91 9471389136.')
 @section('canonical', url('/locations'))
+
+@php
+    $locationsSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'CollectionPage',
+        'name' => 'Private Detective Agency Locations in Bihar & Jharkhand',
+        'url' => url('/locations'),
+        'description' => 'Private detective coverage across Patna, Ranchi, Jamshedpur, Dhanbad, Gaya, Muzaffarpur, and 44 districts of Bihar & Jharkhand.',
+    ];
+@endphp
+
+@push('schema')
+    <script type="application/ld+json">{!! json_encode($locationsSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @php
     $jharkhandLocations = $locations->where('state', 'Jharkhand');
@@ -12,11 +27,11 @@
 
 @section('content')
     <section class="relative overflow-hidden bg-[#122F2A] py-16 text-white">
-        <img src="{{ asset('images/spy-surveillance-night.jpg') }}" alt="Patna, Ranchi, Bihar and Jharkhand detective network" class="absolute inset-0 h-full w-full object-cover opacity-50">
+        <x-picture :src="asset('images/spy-surveillance-night.jpg')" alt="Patna, Ranchi, Bihar and Jharkhand detective network" class="absolute inset-0 h-full w-full object-cover opacity-50" sizes="100vw" :lcp="true" />
         <div class="absolute inset-0 bg-[#122F2A]/80" aria-hidden="true"></div>
 
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-4 text-xs font-semibold text-emerald-100/80">
+            <nav aria-label="Breadcrumb" class="mb-4 text-xs font-semibold text-emerald-100">
                 <a href="{{ route('landing') }}" class="hover:text-[#FFAC00]">Home</a>
                 <span class="mx-2">/</span>
                 <span class="text-white">Bihar &amp; Jharkhand Locations</span>

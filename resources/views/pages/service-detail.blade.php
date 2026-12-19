@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('lcp_image', $service->imageUrl())
 
 @section('meta_title', $service->meta_title ?: $service->headline)
 @section('meta_description', $service->meta_description ?: $service->short_desc)
@@ -45,11 +46,11 @@
 
 @section('content')
     <section class="relative overflow-hidden bg-[#122F2A] py-16 text-white">
-        <img src="{{ $service->imageUrl() }}" alt="{{ $service->headline }}" class="absolute inset-0 h-full w-full object-cover opacity-50">
+        <x-picture :src="$service->imageUrl()" :alt="$service->headline" class="absolute inset-0 h-full w-full object-cover opacity-50" sizes="100vw" :lcp="true" />
         <div class="absolute inset-0 bg-[#122F2A]/80" aria-hidden="true"></div>
 
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-4 text-xs font-semibold text-emerald-100/80">
+            <nav aria-label="Breadcrumb" class="mb-4 text-xs font-semibold text-emerald-100">
                 <a href="{{ route('landing') }}" class="hover:text-[#FFAC00]">Home</a>
                 <span class="mx-2">/</span>
                 <a href="{{ route('services.index') }}" class="hover:text-[#FFAC00]">Services</a>
@@ -77,7 +78,7 @@
         <div class="grid gap-10 lg:grid-cols-12">
             <div class="space-y-8 lg:col-span-7">
                 <div class="overflow-hidden rounded-3xl shadow-md">
-                    <img src="{{ $service->imageUrl() }}" alt="{{ $service->title }} in Bihar and Jharkhand" class="h-72 w-full object-cover">
+                    <x-picture :src="$service->imageUrl()" :alt="$service->title . ' in Bihar and Jharkhand'" class="h-72 w-full object-cover" sizes="(max-width: 1024px) 100vw, 58vw" />
                 </div>
 
                 <div>

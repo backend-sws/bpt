@@ -17,9 +17,9 @@
         @csrf
         <div class="border-b border-[#D8DDE1]/70 pb-3">
             <span class="font-script block text-2xl font-bold text-[#1A685B]">100% Private Consultation</span>
-            <h3 id="lead-form-heading" class="font-display text-lg font-bold text-[#1F1F1F] sm:text-xl">
+            <h2 id="lead-form-heading" class="font-display text-lg font-bold text-[#1F1F1F] sm:text-xl">
                 Start Your Confidential Inquiry
-            </h3>
+            </h2>
             <p class="mt-0.5 text-xs text-[#575C67]">Non-disclosure guaranteed. Rapid response from Patna &amp; Ranchi team.</p>
         </div>
 
@@ -91,6 +91,7 @@
                     type="text"
                     id="lead-company"
                     name="company"
+                    autocomplete="address-level2"
                     value="{{ old('company', $preselectedCity) }}"
                     placeholder="Patna, Ranchi, Gaya..."
                     class="mt-1 block min-h-[46px] w-full rounded-xl border border-[#D8DDE1] bg-[#F9FDF7] px-3.5 py-2 text-[#1F1F1F] placeholder-slate-400 focus:border-[#1A685B] focus:bg-white focus:outline-none"
