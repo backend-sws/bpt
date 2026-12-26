@@ -79,10 +79,19 @@
                                 </span>
                             </td>
                             <td class="px-6 py-4 text-xs text-slate-500">{{ $lead->created_at->format('M d, Y') }}</td>
-                            <td class="px-6 py-4 text-right">
-                                <a href="{{ route('admin.leads.show', $lead) }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-[#1A685B] hover:border-[#1A685B] hover:bg-[#F9FDF7]">
-                                    View / Edit
-                                </a>
+                            <td class="px-6 py-4 text-right whitespace-nowrap">
+                                <div class="inline-flex items-center justify-end gap-2">
+                                    <a href="{{ route('admin.leads.show', $lead) }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-[#1A685B] hover:border-[#1A685B] hover:bg-[#F9FDF7]">
+                                        View / Edit
+                                    </a>
+                                    <form action="{{ route('admin.leads.destroy', $lead) }}" method="POST" onsubmit="return confirm('Delete this lead permanently?');" class="inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="inline-flex items-center rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 transition hover:bg-rose-600 hover:text-white">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     @empty

@@ -487,4 +487,27 @@ class LandingAndAdminTest extends TestCase
 
         $this->assertTrue(Hash::check('NewSecretPass99!', $admin->fresh()->password));
     }
+
+    public function test_admin_can_delete_client_lead_from_leads_list(): void
+    {
+        $admin = $this->createAdmin();
+        $lead = Lead::query()->create([
+            'name' => 'Delete Me Lead',
+            'email' => null,
+            'phone' => '+91 9000011111',
+            'status' => 'new',
+        ]);
+
+        $this->actingAs($admin)
+            ->get('/admin/leads')
+            ->assertOk()
+            ->assertSee('Delete Me Lead')
+            ->assertSee(route('admin.leads.destroy', $lead), false);
+
+        $this->actingAs($admin)
+            ->delete(route('admin.leads.destroy', $lead))
+            ->assertRedirect(route('admin.leads.index'));
+
+        $this->assertDatabaseMissing('leads', ['id' => $lead->id]);
+    }
 }
