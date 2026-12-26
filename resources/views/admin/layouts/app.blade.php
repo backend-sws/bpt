@@ -122,6 +122,14 @@
                     <span class="sidebar-label truncate">Website &amp; SEO</span>
                 </a>
 
+                <a href="{{ route('admin.profile.edit') }}" title="Admin Profile & Password"
+                   class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ request()->routeIs('admin.profile.*') ? 'bg-[#1A685B] text-white shadow-sm' : 'text-slate-300 hover:bg-white/8 hover:text-white' }}">
+                    <svg class="h-5 w-5 shrink-0 {{ request()->routeIs('admin.profile.*') ? 'text-[#FFAC00]' : 'text-slate-400 group-hover:text-white' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="sidebar-label truncate">Profile &amp; Password</span>
+                </a>
+
                 <a href="{{ route('landing') }}" target="_blank" rel="noopener" title="View Live Website"
                    class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-emerald-200/80 transition hover:bg-white/8 hover:text-[#FFAC00]">
                     <svg class="h-5 w-5 shrink-0 text-emerald-300/70 group-hover:text-[#FFAC00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -133,7 +141,7 @@
 
             <!-- Sidebar Footer User Card -->
             <div class="border-t border-white/10 p-3">
-                <div class="flex items-center gap-3 rounded-xl bg-white/5 p-2.5">
+                <a href="{{ route('admin.profile.edit') }}" title="Edit Profile & Password" class="flex items-center gap-3 rounded-xl bg-white/5 p-2.5 transition hover:bg-white/10">
                     <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1A685B] text-xs font-extrabold text-[#FFAC00]">
                         {{ strtoupper(substr(auth()->user()->name ?? 'AD', 0, 2)) }}
                     </span>
@@ -141,7 +149,7 @@
                         <p class="truncate text-xs font-bold text-white">{{ auth()->user()->name }}</p>
                         <p class="truncate text-[11px] text-slate-400">{{ auth()->user()->email }}</p>
                     </div>
-                </div>
+                </a>
             </div>
         </aside>
 

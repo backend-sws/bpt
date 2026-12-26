@@ -439,4 +439,52 @@ class LandingAndAdminTest extends TestCase
             ->get('/')
             ->assertOk();
     }
+
+    public function test_admin_can_update_profile_email_and_password(): void
+    {
+        $this->get('/admin/profile')->assertRedirect('/admin/login');
+
+        $admin = $this->createAdmin();
+        $admin->update(['password' => Hash::make('OldPassword123!')]);
+
+        $this->actingAs($admin)
+            ->get('/admin/profile')
+            ->assertOk()
+            ->assertSee('Account Name &amp; Login Email', false)
+            ->assertSee('Change Password');
+
+        // Wrong password blocks email change
+        $this->actingAs($admin)->put('/admin/profile', [
+            'name' => 'Updated Admin',
+            'email' => 'newadmin@example.com',
+            'current_password_for_email' => 'WrongPass123!',
+        ])->assertSessionHasErrors('current_password_for_email');
+
+        // Valid current password updates name & email
+        $this->actingAs($admin)->put('/admin/profile', [
+            'name' => 'Updated Admin',
+            'email' => 'newadmin@example.com',
+            'current_password_for_email' => 'OldPassword123!',
+        ])->assertRedirect();
+
+        $admin->refresh();
+        $this->assertSame('Updated Admin', $admin->name);
+        $this->assertSame('newadmin@example.com', $admin->email);
+
+        // Wrong current password blocks password change
+        $this->actingAs($admin)->put('/admin/profile/password', [
+            'current_password' => 'WrongPass123!',
+            'password' => 'NewSecretPass99!',
+            'password_confirmation' => 'NewSecretPass99!',
+        ])->assertSessionHasErrors('current_password');
+
+        // Valid password change works and allows verifying new hash
+        $this->actingAs($admin)->put('/admin/profile/password', [
+            'current_password' => 'OldPassword123!',
+            'password' => 'NewSecretPass99!',
+            'password_confirmation' => 'NewSecretPass99!',
+        ])->assertRedirect();
+
+        $this->assertTrue(Hash::check('NewSecretPass99!', $admin->fresh()->password));
+    }
 }
